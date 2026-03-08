@@ -1,0 +1,60 @@
+name: sanzo_2036
+description: Sanzo 2036 - Ultimate Mobile Accessories Management System
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # Firebase
+  firebase_core: ^2.24.2
+  firebase_auth: ^4.16.0
+  cloud_firestore: ^4.14.0
+  
+  # State Management
+  get: ^4.6.6
+  
+  # Local Storage
+  hive_flutter: ^1.1.0
+  path_provider: ^2.1.1
+  
+  # Connectivity
+  connectivity_plus: ^5.0.2
+  
+  # AI (TensorFlow Lite)
+  tflite_flutter: ^0.10.1
+  
+  # Animations & Graphics
+  rive: ^0.12.4
+  flutter_shaders: ^0.1.2
+  
+  # UI
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.18.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.1
+
+flutter:
+  uses-material-design: true
+  
+  assets:
+    - assets/avatars/
+    - assets/animations/
+    - assets/images/
+    - assets/images/backgrounds/
+    - assets/fonts/
+    - assets/ai/models/
+    - assets/ai/tflite/
+  
+  fonts:
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo-VariableFont_slnt,wght.ttf

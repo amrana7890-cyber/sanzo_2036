@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // الثوابت: UIDs المسموح بها
+    function isOwner() {
+      return request.auth.uid == 'ADHAM_UID_HERE';
+    }
+    
+    function isProgrammer() {
+      return request.auth.uid == 'AHMED_TAREK_UID';
+    }
+    
+    function isAuthorized() {
+      return isOwner() || isProgrammer();
+    }
+    
+    // ---- جميع المجموعات: لا يمكن الوصول إلا للمصرح لهم ----
+    match /{document=**} {
+      allow read, write: if isAuthorized();
+    }
+    
+    // ---- يمكن إضافة قواعد أدق حسب الحاجة ----
+  }
+}
